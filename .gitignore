@@ -1,0 +1,17 @@
+.venv
+
+/data/
+
+__pycache__
+
+test.py
+
+/models/TCnT2/TCnT2_latest_checkpoint.pth
+/models/TCnT1/TCnT1_latest_checkpoint.pth
+
+/notebooks/
+
+
+# Trained weights and per-subject predictions: never commit
+*.pth
+*_predictions.npz

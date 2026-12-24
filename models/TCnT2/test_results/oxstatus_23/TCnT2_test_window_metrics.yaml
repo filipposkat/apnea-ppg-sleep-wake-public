@@ -1,0 +1,106 @@
+overall_metrics:
+  accuracy: 0.5021592378616333
+  kappa: 0.16770237684249878
+  f1_macro: 0.302875816822052
+classification_report:
+  Normal Breathing:
+    precision: 0.7281756401062012
+    recall: 0.24085357785224915
+    f1-score: 0.361978143453598
+    support: 900406
+  Central Apnea:
+    precision: 0.060093145817518234
+    recall: 0.06531678885221481
+    f1-score: 0.06259617954492569
+    support: 18372
+  Obstructive Apnea:
+    precision: 0.28864994645118713
+    recall: 0.3417164385318756
+    f1-score: 0.3129495084285736
+    support: 109506
+  Hypopnea:
+    precision: 0.1529705822467804
+    recall: 0.14919719099998474
+    f1-score: 0.1510603278875351
+    support: 114037
+  SpO2 Desaturation:
+    precision: 0.5073677897453308
+    recall: 0.8163408041000366
+    f1-score: 0.6257948875427246
+    support: 958449
+  accuracy: 0.5021592378616333
+  macro avg:
+    f1-score: 0.302875816822052
+hierarchical_classification_reports:
+  4-Class (Normal & Desaturation Combined):
+    overall_metrics:
+      accuracy: 0.8217239393174883
+      kappa: 0.18537227034594086
+      f1_macro: 0.35748443914082983
+    classification_report:
+      Normal & Desaturation:
+        precision: 0.9079752100477244
+        recall: 0.8987355119145926
+        f1-score: 0.9033317346140392
+        support: 1858855
+      Central Apnea:
+        precision: 0.060093144373779356
+        recall: 0.06531678641410843
+        f1-score: 0.06259617641689054
+        support: 18372
+      Obstructive Apnea:
+        precision: 0.28864993289004764
+        recall: 0.3417164356290979
+        f1-score: 0.3129495199545043
+        support: 109506
+      Hypopnea:
+        precision: 0.15297058188880097
+        recall: 0.1491971903855766
+        f1-score: 0.1510603255778852
+        support: 114037
+      accuracy: 0.8217239393174883
+      macro avg:
+        f1-score: 0.35748443914082983
+  3-Class (Apneas Combined):
+    overall_metrics:
+      accuracy: 0.825392118128115
+      kappa: 0.19834193881776488
+      f1_macro: 0.4627637299582033
+    classification_report:
+      Normal & Desaturation:
+        precision: 0.9079752100477244
+        recall: 0.8987355119145926
+        f1-score: 0.9033317346140392
+        support: 1858855
+      Apnea:
+        precision: 0.30965128637029016
+        recall: 0.3622671608877211
+        f1-score: 0.3338991296826855
+        support: 127878
+      Hypopnea:
+        precision: 0.15297058188880097
+        recall: 0.1491971903855766
+        f1-score: 0.1510603255778852
+        support: 114037
+      accuracy: 0.825392118128115
+      macro avg:
+        f1-score: 0.4627637299582033
+  2-Class (All Events Combined):
+    overall_metrics:
+      accuracy: 0.8297976456251756
+      kappa: 0.1922810994146068
+      f1_macro: 0.5960628391377253
+    classification_report:
+      Normal & Desaturation:
+        precision: 0.9079752100477244
+        recall: 0.8987355119145926
+        f1-score: 0.9033317346140392
+        support: 1858855
+      Apnea & Hypopnea:
+        precision: 0.2783219785991696
+        recall: 0.3000847405080297
+        f1-score: 0.2887939436614115
+        support: 241915
+      accuracy: 0.8297976456251756
+      macro avg:
+        f1-score: 0.5960628391377253

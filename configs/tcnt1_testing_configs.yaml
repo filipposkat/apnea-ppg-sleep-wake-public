@@ -1,0 +1,45 @@
+$schema: "./configs_schema.yaml"
+
+dataset:
+  max_cache_size: 15
+  sampler:
+    chunk_size: 10
+  paths:
+    hdf5_dir: "/Data/polysomnography/hdf5s"
+    data_split_json_file: "/Data/polysomnography/prep_res/appended_data_splits.json"
+    norm_stats_json_file: "/Data/polysomnography/prep_res/optimal_robust_stats.json"
+  channels:
+    data_channels: ["HR_estimated"]
+    label_channels: ["Sleep_stages"]
+  windows:
+    window_size_sec: 300
+    step_size_sec: 150
+    downsample_factor: 30
+
+dataloader:
+  test_batch_size: 128
+  n_workers: 6
+  prefetch_factor: 2
+
+model:
+  network_name: "TCnT1 (Sleep / Wake Classifier)"
+  tcn_configs:
+    n_filters: [32,64,128,512]
+    kernel_sizes: [3,3,3,3]
+    strides: [5,3,2,1]
+    dilation_rates: [1,2,4,8]
+    dropout: 0.2
+  tf_configs:
+    d_model: 512
+    n_heads: 8
+    d_ffn: 512
+    n_enc_layers: 4
+    dropout: 0.2
+    pe_max_len: 2560
+
+testing:
+  class_priorities: [1, 0]
+  stitch_mode: "average"
+  prob_smooth_window_samples: 255
+  plot:
+    metrics_of_interest: ["accuracy", "kappa", "f1_macro"]

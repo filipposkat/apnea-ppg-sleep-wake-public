@@ -1,0 +1,23 @@
+best_epoch: 31
+monitor_metric: val_loss
+direction: minimize
+best_val_loss: 0.014291549873212102
+best_metrics:
+  val_loss: 0.014291549873212102
+  val_acc: 0.7818387746810913
+  val_kappa: 0.5287119150161743
+  val_f1_macro: 0.7634344100952148
+best_class_report:
+  Wake:
+    precision: 0.6438304781913757
+    recall: 0.7608137130737305
+    f1-score: 0.6974507570266724
+    support: 20602423
+  Sleep:
+    precision: 0.8702834248542786
+    recall: 0.7922183871269226
+    f1-score: 0.8294180035591125
+    support: 41732530
+  accuracy: 0.7818387746810913
+  macro avg:
+    f1-score: 0.7634344100952148

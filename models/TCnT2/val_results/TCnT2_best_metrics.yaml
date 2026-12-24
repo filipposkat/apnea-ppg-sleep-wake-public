@@ -1,0 +1,38 @@
+best_epoch: 23
+monitor_metric: val_loss
+direction: minimize
+best_val_loss: 0.16129930301371267
+best_metrics:
+  val_loss: 0.16129930301371267
+  val_acc: 0.6500225067138672
+  val_kappa: 0.42914384603500366
+  val_f1_macro: 0.4637753665447235
+best_class_report:
+  Normal Breathing:
+    precision: 0.8592166900634766
+    recall: 0.7174076437950134
+    f1-score: 0.7819347977638245
+    support: 23963977
+  Central Apnea:
+    precision: 0.07007578760385513
+    recall: 0.30995282530784607
+    f1-score: 0.11430817097425461
+    support: 85855
+  Obstructive Apnea:
+    precision: 0.4142993092536926
+    recall: 0.605958104133606
+    f1-score: 0.49212682247161865
+    support: 1316832
+  Hypopnea:
+    precision: 0.2811615765094757
+    recall: 0.5080581307411194
+    f1-score: 0.36199405789375305
+    support: 4106046
+  SpO2 Desaturation:
+    precision: 0.575649619102478
+    recall: 0.5615513920783997
+    f1-score: 0.5685130953788757
+    support: 10677861
+  accuracy: 0.6500225067138672
+  macro avg:
+    f1-score: 0.4637753665447235

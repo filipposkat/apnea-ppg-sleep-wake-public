@@ -1,0 +1,20 @@
+study_name: tcnt2_tuning_test
+best_trial_number: 26
+monitor_metric: val_f1_macro
+direction: maximize
+best_val_f1_macro: 0.3798965513706207
+best_metrics:
+  val_loss: 0.20287081365185883
+  val_acc: 0.5808039307594299
+  val_kappa: 0.2922207713127136
+  val_f1_macro: 0.3798965513706207
+best_parameters:
+  max_grad_norm: null
+  lr: 0.000810959475040566
+  weight_decay: 0.0008402967105641053
+  gamma: 1.8
+  pct_start: 0.1
+  tcn_dropout: 0.1
+  d_ffn: 2048
+  n_enc_layers: 1
+  tf_dropout: 0.4

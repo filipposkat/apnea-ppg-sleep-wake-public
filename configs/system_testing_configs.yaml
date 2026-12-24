@@ -1,0 +1,75 @@
+$schema: "./configs_schema.yaml"
+
+dataset:
+  max_cache_size: 15
+  sampler:
+    chunk_size: 10
+  paths:
+    hdf5_dir: "/Data/polysomnography/hdf5s"
+    data_split_json_file: "/Data/polysomnography/prep_res/appended_data_splits.json"
+    norm_stats_json_file: "/Data/polysomnography/prep_res/optimal_robust_stats.json"
+  channels:
+    data_channels: ["Pleth", "HR_estimated"]
+    label_channels: ["Resp_events"]
+  windows:
+    window_size_sec: 300
+    step_size_sec: 150
+    downsample_factor: 30
+
+dataloader:
+  test_batch_size: 128
+  n_workers: 6
+  prefetch_factor: 2
+
+models:
+  TCnT1:
+    network_name: "TCnT1 (Sleep / Wake Classifier)"
+    tcn_configs:
+      n_filters: [32,64,128,512]
+      kernel_sizes: [3,3,3,3]
+      strides: [5,3,2,1]
+      dilation_rates: [1,2,4,8]
+      dropout: 0.2
+    tf_configs:
+      d_model: 512
+      n_heads: 8
+      d_ffn: 512
+      n_enc_layers: 4
+      dropout: 0.2
+      pe_max_len: 2560
+  TCnT2:
+    network_name: "TCnT2 (Resp Event Classifier)"
+    tcn_configs:
+      n_filters: [32,64,128,512]
+      kernel_sizes: [3,3,3,3]
+      strides: [5,3,2,1]
+      dilation_rates: [1,2,4,8]
+      dropout: 0.1
+    tf_configs:
+      d_model: 512
+      n_heads: 8
+      d_ffn: 1024
+      n_enc_layers: 4
+      dropout: 0.1
+      pe_max_len: 2560
+  System:
+    network_name: "TCnT1 + TCnT2 (Resp Event Classifier)"
+      
+testing:
+  class_priorities: [1, 2, 3, 4, 0]
+  allowed_sleep_stages: [1]
+  allowed_ox_statuses: [0, 1]
+  fusion_mode: "hard_mask"
+  stitch_mode: "average"
+  prob_smooth_window_samples: 9
+  event_iou_threshold: 0.50
+  event_coverage_threshold: 0.50
+  event_eval_mode: 'both'
+  event_postprocessing:
+    postprocessing_enabled: True
+    event_gap_merge_seconds: 1
+    event_bridge_any_label: True
+    event_min_duration_seconds: 3
+    event_min_duration_labels: [1, 2, 3]
+  plot:
+    metrics_of_interest: ["accuracy", "kappa", "f1_macro"]

@@ -1,0 +1,557 @@
+$schema: "http://json-schema.org/draft-07/schema#"
+title: "Deep Learning Configurations Schema"
+type: object
+properties:
+  dataset:
+    type: object
+    description: "Dataset configurations"
+    properties:
+      max_cache_size:
+        type: integer
+        description: >
+          int -> Maximum number of subjects stored in RAM simultaneously before
+          old subjects are evicted. In effect only if `MesaDatasetOptimized` is
+          used.
+      sampler:
+        type: object
+        description: "Configurations for `SubjectChunkSampler`"
+        properties:
+          chunk_size:
+            type: integer
+            description: >
+              int -> The number of subjects to load and sample from
+              simultaneously.
+      paths:
+        type: object
+        description: "File path configurations"
+        properties:
+          hdf5_dir:
+            type: string
+            description: >
+              str -> Path to the directory containing the subject `.hdf5` files.
+          data_split_json_file:
+            type: string
+            description: "str -> Path to the data splits `.json` file."
+          norm_stats_json_file:
+            type: string
+            description: >
+              str -> Path to the normalization statistics (median and IQR)
+              `.json` file.
+          data_analysis_csv_file:
+            type: string
+            description: "str -> Path to the data analysis `.csv`."
+      channels:
+        type: object
+        description: "Input/Label channel configurations"
+        properties:
+          data_channels:
+            type: array
+            items: { type: string }
+            description: >
+              list[str] -> List of names of data channels to use as model
+              inputs.
+          label_channels:
+            type: array
+            items: { type: string }
+            description: >
+              list[str] -> List of names of label channels to use as model
+              targets.
+      ox_status_weights:
+        type: object
+        description: "Weights applied loss based on sample OxStatus value."
+        properties:
+          0:
+            type: number
+            description: "float -> `'Good'` signal weight."
+          1:
+            type: number
+            description: "float -> `'Marginal'` signal weight."
+          2:
+            type: number
+            description: "float -> `'Poor'` signal weight."
+          3:
+            type: number
+            description: "float -> `'Sensor Off'` signal weight."
+      windows:
+        type: object
+        description: "Signal window configurations"
+        properties:
+          window_size_sec:
+            type: number
+            description: "float -> Window size in seconds."
+          step_size_sec:
+            type: integer
+            description: >
+              float -> The stride between consecutive windows in seconds.
+              Determines how much consecutive windows overlap.
+          downsample_factor:
+            type: integer
+            description: >
+              int -> Factor by which label and weight channels are downsampled
+              to match the model output.
+
+  dataloader:
+    type: object
+    description: "PyTorch DataLoader settings"
+    properties:
+      train_batch_size:
+        type: integer
+        description: "int -> Training batch size."
+      val_batch_size:
+        type: integer
+        description: "int -> Validation batch size."
+      test_batch_size:
+        type: integer
+        description: "int -> Testing batch size."
+      n_workers:
+        type: integer
+        description: "int -> Number of extra processes that load the data."
+      prefetch_factor:
+        type: ["integer", "null"]
+        description: >
+          int | None -> Maximum batches each worker can load in advance.
+
+  model:
+    type: object
+    description: "Single-model setup configurations"
+    allOf:
+      - $ref: "#/definitions/model_architecture"
+    properties:
+      loss:
+        type: object
+        description: >
+          Loss criterion (`FocalLoss` and `MaskedWeightedFocalLoss`)
+          configurations
+        properties:
+          gamma:
+            type: number
+            description: >
+              float -> The focusing parameter that reduces the influence of easy
+              examples on loss.
+          reduction:
+            type: string
+            description: >
+              str -> The reduction method applied to output (`'mean'`, `'none'`
+              or `'sum'`).
+      scheduler:
+        type: object
+        description: "Scheduler (`OneCycleLR`) configurations"
+        properties:
+          use_scheduler:
+            type: boolean
+            description: >
+              bool -> Set `True` to enable the use of scheduler.
+          pct_start:
+            type: number    
+            description: >
+              float -> The percentage of the cycle (in number of steps) spent
+              increasing the learning rate.
+      optimizer:
+        type: object
+        description: "Optimizer (AdamW) configurations"
+        properties:
+          lr_max:
+            type: number
+            description: >
+              float -> Max learning rate during training. If `use_scheduler` is
+              `False`, then `lr_max` is the constant value of learning rate.
+          weight_decay:
+            type: number
+            description: "float -> The weight decay coefficient."
+          betas:
+            type: array
+            items: { type: number }    
+            description: >
+              list[float] -> Exponential decay rates for the moment estimates.
+      train_params:
+        type: object
+        description: "Training parameters configurations"
+        properties:
+          epochs:
+            type: integer
+            description: "int -> The maximum number of training epochs."
+          patience:
+            type: integer    
+            description: >
+              int -> The number of epochs to wait for an improvement of the
+              `monitor_metric` before triggering an early stop.
+          min_delta:
+            type: number 
+            description: >
+              float -> Minimum `monitor_metric` change required to qualify as an
+              improvement.
+          max_grad_norm:
+            type: ["number", "null"] 
+            description: >
+              float | None -> The maximum allowed norm for gradient clipping. If
+              `null`, clipping is disabled.
+          monitor_metric:
+            type: string 
+            description: >
+              str -> The metric string key used for early stopping and best
+              model tracking.
+          monitor_mode:
+            type: string 
+            enum: ["maximize", "minimize"]
+            description: >
+              str -> The optimization direction for the monitored metric.
+          checkpoint_period:
+            type: integer    
+            description: >
+              int -> Frequency (in epochs) of saving the latest checkpoint.
+      plot:
+        type: object
+        description: "Training evaluation plotting configurations"
+        properties:
+          metrics_of_interest:
+            type: array
+            items: { type: string }    
+            description: >
+              list[str] -> The keys of specific historical metrics to print.
+
+  models:
+    type: object
+    description: "Multi-model system configurations"
+    additionalProperties:
+      $ref: "#/definitions/model_architecture"
+
+  testing:
+    type: object
+    description: "Evaluation settings"
+    properties:
+      class_priorities:
+        type: ["array", "null"]
+        items: { type: integer }
+        description: >
+          list[int] | None -> An ordered list of class indices from highest
+          priority (index `0`) to lowest priority. Mandatory if `stitch_mode` is
+          set to `'priority'`.
+      allowed_sleep_stages:
+        type: ["array", "null"]
+        items: { type: integer }
+        description: >
+          list[int] | None -> A list of `'Sleep_stages'` values allowed in
+          testing. The tested model is evaluated only on samples with the
+          allowed sleep stage. If set to `None` then sleep stage masking is
+          disabled.
+      allowed_ox_statuses:
+        type: ["array", "null"]
+        items: { type: integer }
+        description: >
+          list[int] | None -> A list of `'OxStatus'` values allowed in testing.
+          The tested model is evaluated only on samples with the allowed
+          `'OxStatus'` values. If set to `None` then `'OxStatus'` masking is
+          disabled.
+      fusion_mode:
+        type: string
+        enum: ["hard_mask", "soft_fusion"]
+        description: >
+          str -> How TCnT1 (Sleep/Wake) classifier predictions are used in TCnT2
+          (Resp Event Classifier). In `'hard_mask'` mode, samples predicted as
+          `0` (awake) are masked out of the evaluation. In `'soft_fusion'` mode,
+          the produced TCnT1 and TCnT2 probablities are combined into a 4-class
+          distribution that merges the `'Awake'` class of TCnT1 and the `'Normal
+          Breathing'` and `'SpO2 Desaturation'` classes of TCnT2 into a unified
+          '`Normal State`' (`'0'`) class. 
+      stitch_mode:
+        type: string
+        enum: ["average", "priority"]
+        description: >
+          str -> The strategy used to resolve overlapping window predictions. In
+          `'average'` mode, overlapping class probabilities are averaged before
+          deriving the final prediction. In `'priority'` mode, overlapping
+          predictions are resolved based on the priority set in
+          `class_priorities`.
+      event_iou_threshold:
+        type: number
+        description: >
+          float -> Minimum 1D IoU threshold required for a predicted and ground
+          truth event to qualify as a valid match. In effect only if
+          `event_eval_mode` is set to either `'iou'` or '`both`'.
+      event_coverage_threshold:
+        type: number
+        description: >
+          float -> Minimum ground truth event coverage threshold required for a
+          predicted event to qualify as a valid prediction. In effect only if
+          `event_eval_mode` is set to either `'coverage'` or '`both`'.
+      event_eval_mode:
+        type: string
+        enum: ['iou','coverage', 'both']
+        description: >
+          str -> The strategy used to evaluate the event prediction capabilities
+          of the model. In `'iou'` mode, 1D Intersection over Union is applied
+          between continuous predicted and ground truth events. In `'coverage'`
+          mode, any and not necessarily continuous coverage of ground truth
+          events by predicted events is checked. In `'both'``, all previous
+          methods are applied independently.
+      plot:
+        type: object
+        description: "Evaluation plot configurations"
+        properties:
+          metrics_of_interest:
+            type: array
+            items: { type: string }
+            description: >
+              list[str] -> Metrics to track and plot during evaluation.
+
+  optuna:
+    type: object
+    description: "Optuna hyperparameter tuning configurations"
+    properties:
+      study_name:
+        type: string
+        description: >
+          str -> The identifier string for the study. It is used for display
+          formatting and to prefix the output file names.
+      n_trials:
+        type: integer
+        description: >
+          int -> The total number of trials (individual model trainings) to run
+          in the study.
+      direction:
+        type: string
+        enum: ["minimize", "maximize"]
+        description: > 
+          str -> The optimization direction for the monitored metric.
+      samplers:
+        type: object
+        description: "Optuna samplers configurations"
+        properties:
+          tpe:
+            type: object
+            description: >
+              Tree-structured Parzen Estimator (TPE) sampler settings. TPE
+              splits the tested set of hyperparameter values into two groups: one
+              consists of those associated with the best objective values and the
+              the other contains the remaining sets. The algorithm fits one
+              Gaussian Mixture Model (GMM) $l(x)$ to the "Good" group, and
+              another GMM $g(x)$ to the "Bad" group. It chooses the parameter
+              value $x$ that maximizes the ratio $l(x)/g(x)$.
+            properties:
+              cls:
+                type: string
+                description: >
+                  str -> The class name of the Optuna sampler to initialize.
+              n_startup_trials:
+                type: integer
+                description: >
+                  int -> The number of random sampling trials, before the TPE
+                  algorithm kicks in.
+              multivariate:
+                type: ["boolean", "null"]
+                description: >
+                  bool | None -> If set `True`, the multivariate TPE is used
+                  when suggesting parameters, which looks for correlations
+                  between parameters instead of treating them individually. If
+                  set `None`, the value is automatically determined based on the
+                  number of objectives: `True` for single-objective optimization
+                  and `False` for multi-objective optimization. In this case
+                  there is a single objective, so it is automatically set to
+                  `True`.
+              group:
+                type: boolean
+                description: >
+                  bool -> If this and `multivariate` are set `True`, the
+                  multivariate TPE with the group decomposed search space is
+                  used when suggesting parameters, which decomposes the search
+                  space based on past trials and samples from the joint
+                  distribution in each decomposed subspace. Set `True` when
+                  studying configurations that partition the search space.
+      pruners:
+        type: object
+        description: "Configurations for Optuna early stopping pruners."
+        properties:
+          median:
+            type: object
+            description: >
+              Median pruner configurations. Prunes if the trial's current best
+              score is worse than the median of scores of previous trials at the
+              same timestep.
+            properties:
+              cls:
+                type: string
+                description: >
+                  str -> The class name of the Optuna pruner to initialize.
+              n_startup_trials:
+                type: integer
+                description: >
+                  int -> The number of trials that should finish, before the
+                  pruner is enabled.
+              n_warmup_steps:
+                type: integer
+                description: >
+                  int -> The number of steps (epochs) that should pass within a
+                  trial, before the pruner is enabled.
+              interval_steps:
+                type: integer
+                description: >
+                  int -> The number of steps (epochs) between each pruning
+                  check. This mechanic kicks in after `n_warmup_steps` have
+                  passed.
+              n_min_trials:
+                type: integer
+                description: >
+                  int -> The minimum number of reported trial results at a
+                  step, in order to perform a prune check.
+      search_space:
+        type: object
+        description: "Definition of hyperparameter distributions to search"
+        properties:
+          max_grad_norm:
+            $ref: "#/definitions/optuna_distribution"
+            description: >
+              float | None -> The maximum allowed norm for gradient clipping. If
+              `null`, clipping is disabled.
+          optimizer:
+            type: object
+            description: "Search space for optimizer (AdamW) parameters"
+            properties:
+              lr:
+                $ref: "#/definitions/optuna_distribution"
+                description: >
+                  float -> Max learning rate during training.
+              weight_decay:
+                $ref: "#/definitions/optuna_distribution"
+                description: "float -> The weight decay coefficient."
+          loss:
+            type: object
+            description: >
+              Search space for loss (`FocalLoss` and `MaskedWeightedFocalLoss`)
+              parameters.
+            properties:
+              gamma:
+                $ref: "#/definitions/optuna_distribution"
+                description: >
+                  float -> The focusing parameter that reduces the influence of
+                  easy examples on loss.
+          scheduler:
+            type: object
+            description: "Search space for scheduler parameters."
+            properties:
+              pct_start:
+                $ref: "#/definitions/optuna_distribution"
+                description: >
+                  float -> The percentage of the cycle (in number of steps) spent
+                  increasing the learning rate.
+          tcn_configs:
+            type: object
+            description: >
+              Search space for Temporal Convolutional Network block settings.
+            properties:
+              tcn_dropout:
+                $ref: "#/definitions/optuna_distribution"
+                description: "float -> The TCN dropout probability."
+          tf_configs:
+            type: object
+            description: "Search space for Transformer block settings."
+            properties:
+              n_heads:
+                $ref: "#/definitions/optuna_distribution"
+                description: >
+                  int -> The number of attention heads in the multi-head
+                  attention Transformer encoder layer.
+              d_ffn:
+                $ref: "#/definitions/optuna_distribution"
+                description: >
+                  int -> The dimension of the feed-forward network model inside
+                  the Transformer encoder layers.
+              n_enc_layers:
+                $ref: "#/definitions/optuna_distribution"
+                description: >
+                  int -> The number of encoder layers in the Transformer encoder
+                  stack.
+              tf_dropout:
+                $ref: "#/definitions/optuna_distribution"
+                description: "float -> The Transformer dropout probability."
+
+definitions:
+  optuna_distribution:
+    type: object
+    description: "Configuration for an Optuna parameter distribution."
+    properties:
+      type:
+        type: string
+        enum: ["float", "int", "categorical"]
+        description: "The data type of the sampled parameter."
+      low:
+        type: number
+        description: "The lower bound of the sampling range."
+      high:
+        type: number
+        description: "The upper bound of the sampling range."
+      step:
+        type: number
+        description: "The step size of the sampling range."
+      log:
+        type: boolean
+        description: "If `True`, samples the value from the log domain."
+      choices:
+        type: array
+        description: >
+          A list of discrete options to choose from. Used with `type:
+          'categorical'`
+        
+  model_architecture:
+    type: object
+    properties:
+      network_name:
+        type: string
+        description: >
+          str -> A string identifier for the to-be-tested model. Used for
+          display formatting and plot titles.
+      tcn_configs:
+        type: object
+        description: "Temporal Convolutional Network block settings"
+        properties:
+          n_filters:
+            type: array
+            items: { type: integer }
+            description: >
+              list[int] -> A list of the number of output filters for each
+              respective layer.
+          kernel_sizes:
+            type: array
+            items: { type: integer }
+            description: "list[int] -> A list of kernel sizes for each layer."
+          strides:
+            type: array
+            items: { type: integer }
+            description: "list[int] -> A list of strides for each layer."
+          dilation_rates:
+            type: array
+            items: { type: integer }
+            description: "list[int] -> A list of dilation rates for each layer."
+          dropout:
+            type: number
+            description: "float -> The dropout probability."
+      tf_configs:
+        type: object
+        description: "Transformer block settings."
+        properties:
+          d_model:
+            type: integer
+            description: >
+              int -> The number of expected features in the input and output of
+              the encoder layers.
+          n_heads:
+            type: integer
+            description: >
+              int -> The number of attention heads in the multi-head attention
+              Transformer encoder layer.
+          d_ffn:
+            type: integer
+            description: >
+              int -> The dimension of the feed-forward network model inside the
+              Transformer encoder layers.
+          n_enc_layers:
+            type: integer
+            description: >
+              int -> The number of encoder layers in the Transformer encoder
+              stack.
+          dropout:
+            type: number
+            description: "float -> The dropout probability."
+          pe_max_len:
+            type: integer
+            description: >
+              int -> The maximum sequence length for the positional encodings.

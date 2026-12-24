@@ -1,0 +1,19 @@
+overall_metrics:
+  accuracy: 0.8029804825782776
+  kappa: 0.5693942904472351
+  f1_macro: 0.7840257883071899
+prob_smooth_window_samples: 255
+classification_report:
+  Wake:
+    precision: 0.669318675994873
+    recall: 0.7790874242782593
+    f1-score: 0.7200435400009155
+    support: 92028115
+  Sleep:
+    precision: 0.8843966126441956
+    recall: 0.8144955039024353
+    f1-score: 0.8480080366134644
+    support: 190954118
+  accuracy: 0.8029804825782776
+  macro avg:
+    f1-score: 0.7840257883071899

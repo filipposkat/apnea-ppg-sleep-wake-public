@@ -1,0 +1,365 @@
+overall_metrics:
+  accuracy: 0.6634760499000549
+  kappa: 0.44715625047683716
+  f1_macro: 0.47930315136909485
+prob_smooth_window_samples: 11
+event_postprocessing:
+  enabled: true
+  sampling_rate_hz: 8.533333333333333
+  gap_merge_seconds: 1
+  bridge_any_label: true
+  min_event_duration_seconds: 10
+  min_event_duration_labels:
+  - 1
+  - 2
+  - 3
+classification_report:
+  Normal Breathing:
+    precision: 0.8618608713150024
+    recall: 0.7313007712364197
+    f1-score: 0.7912309765815735
+    support: 21641929
+  Central Apnea:
+    precision: 0.08728954195976257
+    recall: 0.3119690418243408
+    f1-score: 0.13641102612018585
+    support: 77809
+  Obstructive Apnea:
+    precision: 0.4351378083229065
+    recall: 0.6206642389297485
+    f1-score: 0.5116005539894104
+    support: 1188857
+  Hypopnea:
+    precision: 0.295711874961853
+    recall: 0.5134244561195374
+    f1-score: 0.37527841329574585
+    support: 3697588
+  SpO2 Desaturation:
+    precision: 0.5865932703018188
+    recall: 0.5774679183959961
+    f1-score: 0.5819948315620422
+    support: 9705827
+  accuracy: 0.6634760499000549
+  macro avg:
+    f1-score: 0.47930315136909485
+hierarchical_classification_reports:
+  4-Class (Normal & Desaturation Combined):
+    overall_metrics:
+      accuracy: 0.7888157389249452
+      kappa: 0.3332066343807669
+      f1_macro: 0.4750280191899268
+    classification_report:
+      Normal & Desaturation:
+        precision: 0.9306758230941756
+        recall: 0.8288599030820579
+        f1-score: 0.8768220628370352
+        support: 31347756
+      Central Apnea:
+        precision: 0.08728954352250742
+        recall: 0.3119690524232415
+        f1-score: 0.13641102010424422
+        support: 77809
+      Obstructive Apnea:
+        precision: 0.435137795217548
+        recall: 0.6206642178159358
+        f1-score: 0.5116005765794749
+        support: 1188857
+      Hypopnea:
+        precision: 0.29571186087695533
+        recall: 0.5134244269507582
+        f1-score: 0.375278417238953
+        support: 3697588
+      accuracy: 0.7888157389249452
+      macro avg:
+        f1-score: 0.4750280191899268
+  3-Class (Apneas Combined):
+    overall_metrics:
+      accuracy: 0.7911140143440145
+      kappa: 0.3397318925001454
+      f1_macro: 0.5913341828936605
+    classification_report:
+      Normal & Desaturation:
+        precision: 0.9306758230941756
+        recall: 0.8288599030820579
+        f1-score: 0.8768220628370352
+        support: 31347756
+      Apnea:
+        precision: 0.42841140586282384
+        recall: 0.667587193466944
+        f1-score: 0.5219020686049931
+        support: 1266666
+      Hypopnea:
+        precision: 0.29571186087695533
+        recall: 0.5134244269507582
+        f1-score: 0.375278417238953
+        support: 3697588
+      accuracy: 0.7911140143440145
+      macro avg:
+        f1-score: 0.5913341828936605
+  2-Class (All Events Combined):
+    overall_metrics:
+      accuracy: 0.7989570943607913
+      kappa: 0.34011399756537064
+      f1_macro: 0.6651553706705227
+    classification_report:
+      Normal & Desaturation:
+        precision: 0.9306758230941756
+        recall: 0.8288599030820579
+        f1-score: 0.8768220628370352
+        support: 31347756
+      Apnea & Hypopnea:
+        precision: 0.3608469115758037
+        recall: 0.6101299409740114
+        f1-score: 0.4534886785040102
+        support: 4964254
+      accuracy: 0.7989570943607913
+      macro avg:
+        f1-score: 0.6651553706705227
+event_iou_threshold: 0.5
+event_iou_classification_report:
+  Central Apnea:
+    precision: 0.09788566953797964
+    recall: 0.25826446280991733
+    f1-score: 0.1419647927314026
+    hits: 125
+    misses: 195
+    false_alarms: 626
+    true_events: 484
+    pred_events: 1277
+  Obstructive Apnea:
+    precision: 0.39680745868060463
+    recall: 0.5594503087034455
+    f1-score: 0.46429752066115704
+    hits: 2809
+    misses: 1364
+    false_alarms: 2620
+    true_events: 5021
+    pred_events: 7079
+  Hypopnea:
+    precision: 0.28407348292805057
+    recall: 0.40052067246172174
+    f1-score: 0.3323934378204189
+    hits: 9077
+    misses: 12299
+    false_alarms: 20658
+    true_events: 22663
+    pred_events: 31953
+  SpO2 Desaturation:
+    precision: 0.3883302253437669
+    recall: 0.44626477067895054
+    f1-score: 0.4152866954309517
+    hits: 22282
+    misses: 24779
+    false_alarms: 34323
+    true_events: 49930
+    pred_events: 57379
+  macro avg:
+    precision: 0.29177420912260044
+    recall: 0.4161250536635088
+    f1-score: 0.33848561166098257
+  micro avg:
+    precision: 0.35104618786340186
+    recall: 0.4391021537043202
+    f1-score: 0.3901675901380087
+hierarchical_event_iou_reports:
+  3 Events (Apneas Combined):
+    Apnea:
+      precision: 0.404921968787515
+      recall: 0.6127157129881926
+      f1-score: 0.48760390314419955
+      hits: 3373
+      misses: 1458
+      false_alarms: 3080
+      true_events: 5505
+      pred_events: 8330
+    Hypopnea:
+      precision: 0.28407348292805057
+      recall: 0.40052067246172174
+      f1-score: 0.3323934378204189
+      hits: 9077
+      misses: 12292
+      false_alarms: 20658
+      true_events: 22663
+      pred_events: 31953
+    SpO2 Desaturation:
+      precision: 0.38835729847494554
+      recall: 0.44626477067895054
+      f1-score: 0.41530217604025904
+      hits: 22282
+      misses: 24747
+      false_alarms: 34319
+      true_events: 49930
+      pred_events: 57375
+    macro avg:
+      precision: 0.359117583396837
+      recall: 0.4865003853762883
+      f1-score: 0.4117665056682925
+    micro avg:
+      precision: 0.3556493067644228
+      recall: 0.4447232963712259
+      f1-score: 0.3952297503356927
+  2 Events (Apneas & Hypopneas Combined):
+    Apnea & Hypopnea:
+      precision: 0.3403361344537815
+      recall: 0.48885259869355296
+      f1-score: 0.4012939325056828
+      hits: 13770
+      misses: 13624
+      false_alarms: 23759
+      true_events: 28168
+      pred_events: 40460
+    SpO2 Desaturation:
+      precision: 0.38867569076193137
+      recall: 0.44626477067895054
+      f1-score: 0.4154841596897201
+      hits: 22282
+      misses: 24717
+      false_alarms: 34272
+      true_events: 49930
+      pred_events: 57328
+    macro avg:
+      precision: 0.3645059126078565
+      recall: 0.4675586846862517
+      f1-score: 0.40838904609770144
+    micro avg:
+      precision: 0.368675093058453
+      recall: 0.461625137647571
+      f1-score: 0.4099473522622608
+  1 Event (All Events Combined):
+    Respiratory Event:
+      precision: 0.4662010111932665
+      recall: 0.3359871940688319
+      f1-score: 0.3905257359691536
+      hits: 15952
+      misses: 31526
+      false_alarms: 18265
+      true_events: 47478
+      pred_events: 34217
+    macro avg:
+      precision: 0.4662010111932665
+      recall: 0.3359871940688319
+      f1-score: 0.3905257359691536
+    micro avg:
+      precision: 0.4662010111932665
+      recall: 0.3359871940688319
+      f1-score: 0.3905257359691536
+event_coverage_threshold: 0.5
+event_coverage_classification_report:
+  Central Apnea:
+    precision: 0.15180467091295116
+    recall: 0.29545454545454547
+    f1-score: 0.2005610098176718
+    hits: 143
+    misses: 60
+    misclassified: 281
+    true_events: 484
+    preds_on_events: 942
+  Obstructive Apnea:
+    precision: 0.5018419290020094
+    recall: 0.5968930491933878
+    f1-score: 0.5452560720458474
+    hits: 2997
+    misses: 248
+    misclassified: 1776
+    true_events: 5021
+    preds_on_events: 5972
+  Hypopnea:
+    precision: 0.6802295845882821
+    recall: 0.5281736751533336
+    f1-score: 0.5946348733233978
+    hits: 11970
+    misses: 5915
+    misclassified: 4778
+    true_events: 22663
+    preds_on_events: 17597
+  SpO2 Desaturation:
+    precision: 0.865000957828193
+    recall: 0.6330462647706789
+    f1-score: 0.7310659064888807
+    hits: 31608
+    misses: 10823
+    misclassified: 7499
+    true_events: 49930
+    preds_on_events: 36541
+  macro avg:
+    precision: 0.5497192855828589
+    recall: 0.5133918836429865
+    f1-score: 0.5178794654189494
+  micro avg:
+    recall: 0.5981971369305232
+hierarchical_event_coverage_reports:
+  3 Events (Apneas Combined):
+    Apnea:
+      precision: 0.5025841597988546
+      recall: 0.6535876475930972
+      f1-score: 0.5682248894504106
+      hits: 3598
+      misses: 224
+      misclassified: 1683
+      true_events: 5505
+      preds_on_events: 7159
+    Hypopnea:
+      precision: 0.6802295845882821
+      recall: 0.5281736751533336
+      f1-score: 0.5946348733233978
+      hits: 11970
+      misses: 5887
+      misclassified: 4806
+      true_events: 22663
+      preds_on_events: 17597
+    SpO2 Desaturation:
+      precision: 0.8649972632731253
+      recall: 0.633026236731424
+      f1-score: 0.7310512316410317
+      hits: 31607
+      misses: 10691
+      misclassified: 7632
+      true_events: 49930
+      preds_on_events: 36540
+    macro avg:
+      precision: 0.6826036692200873
+      recall: 0.6049291864926182
+      f1-score: 0.6313036648049467
+    micro avg:
+      recall: 0.6040487592511972
+  2 Events (Apneas & Hypopneas Combined):
+    Apnea & Hypopnea:
+      precision: 0.6914162404092071
+      recall: 0.6142431127520591
+      f1-score: 0.6505489547300346
+      hits: 17302
+      misses: 5936
+      misclassified: 4930
+      true_events: 28168
+      preds_on_events: 25024
+    SpO2 Desaturation:
+      precision: 0.865068286942004
+      recall: 0.633026236731424
+      f1-score: 0.7310765956954676
+      hits: 31607
+      misses: 10601
+      misclassified: 7722
+      true_events: 49930
+      preds_on_events: 36537
+    macro avg:
+      precision: 0.7782422636756056
+      recall: 0.6236346747417416
+      f1-score: 0.6908127752127511
+    micro avg:
+      recall: 0.6262516325642142
+  1 Event (All Events Combined):
+    Respiratory Event:
+      precision: 1.0
+      recall: 0.7642908294367918
+      f1-score: 0.8664000477526413
+      hits: 36287
+      misses: 11191
+      misclassified: 0
+      true_events: 47478
+      preds_on_events: 36287
+    macro avg:
+      precision: 1.0
+      recall: 0.7642908294367918
+      f1-score: 0.8664000477526413
+    micro avg:
+      recall: 0.7642908294367918
