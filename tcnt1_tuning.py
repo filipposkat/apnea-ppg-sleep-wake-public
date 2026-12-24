@@ -444,7 +444,6 @@ def main() -> None:
             num_workers=n_workers,
             prefetch_factor=prefetch_factor,
             pin_memory=pin_mem_flag,
-            # worker_init_fn=seed_worker,
             generator=data_generator,
             persistent_workers=persistent_workers
         )
@@ -633,7 +632,6 @@ def main() -> None:
                 amp_enabled=amp_enabled
             ),
             n_trials=trials_left,
-            # catch=(Exception,),
             gc_after_trial=True,
             show_progress_bar=False
         )

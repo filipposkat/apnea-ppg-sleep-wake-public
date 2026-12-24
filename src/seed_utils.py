@@ -5,9 +5,7 @@ This module provides tools to ensure deterministic execution and
 reproducibility across Python's built-in random module, NumPy and
 PyTorch. It includes functions to globally set random seeds, configure
 hardware determinism (CUDA and cuDNN algorithms) and initialize random
-state generators for PyTorch DataLoaders. Additionally, it offers a
-worker initialization routine to guarantee unique but predictable random
-states across multi-process data loading workers.
+state generators for PyTorch DataLoaders.
 """
 
 
@@ -65,26 +63,3 @@ def set_seed(
     generator.manual_seed(seed)
 
     return generator
-
-
-def seed_worker(worker_id: int) -> None:
-    """
-    Initializes the random seeds for individual `DataLoader` worker
-    processes.
-
-    This function ensures that each background worker generates unique
-    but deterministic random numbers, preventing identical data
-    augmentations across different workers.
-
-    Args:
-        worker_id (int): The ID of the worker process (passed
-            automatically by the PyTorch `DataLoader`).
-
-    Returns:
-        None: This function only initializes the random number
-            generators.
-    """
-
-    worker_seed = torch.initial_seed() % 2**32
-    np.random.seed(worker_seed)
-    random.seed(worker_seed)
